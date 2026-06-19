@@ -29,25 +29,6 @@ const itemVariants: Variants = {
   },
 };
 
-const portalCards = [
-  {
-    audience: "Personal",
-    title: "Protect Yourself & Your Family",
-    icon: "shield_person",
-    copy: "Measure susceptibility to phishing, identity theft, social engineering, and manipulation. Discover your Human Vulnerability Index and receive personalized recommendations to strengthen your digital resilience.",
-    cta: "More",
-    href: "/products#b2c",
-  },
-  {
-    audience: "Enterprise",
-    title: "Secure Your Organization",
-    icon: "business_center",
-    copy: "Continuously measure human risk, behavioral exposure, and organizational attack surface. Gain visibility into the human factors that influence security outcomes across your workforce.",
-    cta: "More",
-    href: "/products#enterprise",
-  },
-];
-
 const threatInboxItems = [
   {
     channel: "Email",
@@ -613,402 +594,637 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex-grow overflow-hidden pb-16 pt-20 md:pt-24">
-        <section className="relative overflow-hidden px-6 pb-16 pt-14 md:px-8 md:pb-20 md:pt-20">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_8%,rgba(231,193,133,0.2),transparent_32%),radial-gradient(circle_at_12%_20%,rgba(177,204,197,0.18),transparent_28%),linear-gradient(180deg,rgba(8,10,9,0.98),rgba(17,20,19,0.78)_58%,rgba(17,20,19,0))]" />
-          <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center">
+        <section className="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden px-8 py-10 md:px-12 md:py-12 lg:px-16 lg:py-14 xl:px-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(231,193,133,0.16),transparent_30%),radial-gradient(circle_at_50%_68%,rgba(177,204,197,0.12),transparent_34%),linear-gradient(180deg,rgba(8,10,9,0.98),rgba(17,20,19,0.9)_58%,rgba(17,20,19,0))]" />
+          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="visible"
-              className="flex max-w-5xl flex-col items-center text-center"
+              className="flex w-full flex-col items-center text-center"
             >
+              <motion.p
+                variants={itemVariants}
+                className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-tertiary"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-tertiary" />
+                Risk-Intelligence Platforms
+              </motion.p>
+
               <motion.h1
                 variants={itemVariants}
-                className="max-w-5xl font-display text-5xl leading-[1.02] text-white sm:text-6xl md:text-7xl"
+                className="mt-4 max-w-6xl font-display text-4xl leading-tight text-white md:text-6xl"
               >
-                Human Vulnerability Index
+                <span className="block lg:whitespace-nowrap">
+                  Measure the human side of cyber risk.
+                </span>
+                <span className="block text-tertiary lg:whitespace-nowrap">
+                  Bring enterprise AI usage under control.
+                </span>
               </motion.h1>
 
-              <motion.div
+              <motion.p
                 variants={itemVariants}
-                className="mt-6 max-w-4xl text-center"
+                className="mt-6 max-w-3xl text-base leading-8 text-on-surface-variant md:text-xl"
               >
-                <p className="text-2xl font-medium text-tertiary md:text-3xl">
-                  Cybersecurity Has Focused On Systems.
-                  <br />
-                  We Focus On People.
-                </p>
+                Our platforms help individuals, security teams, and
+                organizations understand where exposure exists, what actions
+                matter most, and what evidence supports responsible governance.
+              </motion.p>
 
-                <p className="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-secondary">
-                  For decades, security investments have centered around
-                  firewalls, endpoints, and infrastructure. Yet attackers
-                  continue to succeed through a simpler path: human behavior.
-                </p>
+              <motion.div
+                variants={containerVariants}
+                className="mt-9 w-full max-w-4xl overflow-hidden rounded-xl border border-outline-variant/35 bg-[#080d0f]/95 text-left shadow-[0_20px_64px_rgba(0,0,0,0.3)]"
+              >
+                <motion.div variants={itemVariants}>
+                  <div className="flex items-center gap-2 border-b border-outline-variant/30 bg-white/[0.035] px-4 py-2.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-error" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-tertiary" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                    <span className="ml-auto font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-tertiary">
+                      Risk Domains
+                    </span>
+                  </div>
+                </motion.div>
+
+                <div className="p-3.5 md:p-4">
+                  <div className="grid gap-2.5 md:grid-cols-2">
+                    {[
+                      {
+                        title: "Human Behavior",
+                        icon: "psychology",
+                        tone: "tertiary",
+                      },
+                      {
+                        title: "Enterprise AI Adoption",
+                        icon: "hub",
+                        tone: "primary",
+                      },
+                    ].map((domain) => (
+                      <motion.div
+                        key={domain.title}
+                        variants={itemVariants}
+                        className="group flex min-h-16 items-center gap-3 rounded-lg border border-outline-variant/30 bg-black/30 px-4 py-3 font-mono transition-colors hover:bg-white/[0.045]"
+                      >
+                        <span className="text-xs text-on-surface-variant/50">
+                          $
+                        </span>
+                        <span
+                          className={`material-symbols-outlined text-xl ${
+                            domain.tone === "tertiary"
+                              ? "text-tertiary"
+                              : "text-primary"
+                          }`}
+                        >
+                          {domain.icon}
+                        </span>
+                        <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-on-surface md:text-base">
+                          {domain.title}
+                        </h2>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
               </motion.div>
             </motion.div>
-
-            <motion.div
-              variants={itemVariants}
-              initial="hidden"
-              animate="visible"
-              className="mt-10 w-full scroll-mt-24 md:mt-12"
-            ></motion.div>
           </div>
         </section>
 
         {/* WhyHumanRiskSection */}
-        <section className="border-y border-outline-variant/20 bg-background/60 px-6 py-16 md:px-8 md:py-20">
-          <div className="mx-auto max-w-7xl">
+        <section className="relative flex min-h-screen items-center overflow-hidden border-y border-outline-variant/20 bg-[#0b0f0e] px-8 py-14 md:px-12 md:py-16 lg:px-16 xl:px-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(231,193,133,0.08),transparent_28%),linear-gradient(180deg,rgba(11,15,14,0.98),rgba(17,20,19,0.96))]" />
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.25 }}
+            className="relative mx-auto w-full max-w-6xl"
+          >
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
+              variants={itemVariants}
+              className="mx-auto max-w-5xl text-center"
             >
-              <motion.div
-                variants={itemVariants}
-                className="mx-auto max-w-3xl text-center"
-              >
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-tertiary">
-                  Why Human Risk Matters
-                </p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-tertiary">
+                Why Human Risk Matters
+              </p>
 
-                <h2 className="mt-4 font-display text-4xl leading-tight text-on-surface md:text-5xl">
-                  The Human Layer Remains The Most Exploited Attack Surface
-                </h2>
+              <h2 className="mt-4 font-display text-4xl leading-[1.08] text-on-surface md:text-5xl">
+                The Human Layer Remains The Most Exploited Attack Surface
+              </h2>
 
-                <p className="mt-5 text-base leading-8 text-on-surface-variant">
-                  Organizations invest heavily in technical controls, yet
-                  attackers continue to exploit human behavior, decision-making,
-                  and trust.
-                </p>
-              </motion.div>
-
-              <div className="mt-12 grid gap-5 lg:grid-cols-3">
-                <motion.article
-                  variants={itemVariants}
-                  className="rounded-2xl border border-tertiary/25 bg-tertiary/10 p-8"
-                >
-                  <div className="font-display text-6xl leading-none text-tertiary md:text-7xl">
-                    74%
-                  </div>
-
-                  <h3 className="mt-5 text-2xl font-semibold text-on-surface">
-                    Human Element
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-on-surface-variant">
-                    Of breaches involve human actions such as phishing,
-                    credential compromise, social engineering, or misuse.
-                  </p>
-                </motion.article>
-
-                <motion.article
-                  variants={itemVariants}
-                  className="rounded-2xl border border-outline-variant/25 bg-surface-container-low/55 p-8"
-                >
-                  <div className="font-display text-6xl leading-none text-primary md:text-7xl">
-                    95%
-                  </div>
-
-                  <h3 className="mt-5 text-2xl font-semibold text-on-surface">
-                    Human Decisions
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-on-surface-variant">
-                    Of cybersecurity failures can be traced back to human
-                    decisions, errors, fatigue, or process breakdowns.
-                  </p>
-                </motion.article>
-
-                <motion.article
-                  variants={itemVariants}
-                  className="rounded-2xl border border-outline-variant/25 bg-surface-container-low/55 p-8"
-                >
-                  <div className="font-display text-4xl leading-none text-tertiary md:text-5xl">
-                    Human Risk
-                  </div>
-
-                  <h3 className="mt-5 text-2xl font-semibold text-on-surface">
-                    Least Measured
-                  </h3>
-
-                  <p className="mt-4 text-sm leading-7 text-on-surface-variant">
-                    Despite being central to modern attacks, human risk remains
-                    one of the least measured components of cybersecurity
-                    programs.
-                  </p>
-                </motion.article>
-              </div>
+              <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-on-surface-variant">
+                Organizations invest heavily in technical controls, yet
+                attackers continue to exploit human behavior, decision-making,
+                and trust.
+              </p>
             </motion.div>
-          </div>
-        </section>
 
-        {/* Why Human Risk Matters */}
-
-        <section className="border-y border-outline-variant/20 bg-surface-container-low/40 px-6 py-16 md:px-8 md:py-20">
-          <div className="mx-auto max-w-7xl">
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-            >
-              <motion.div
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              <motion.article
                 variants={itemVariants}
-                className="mx-auto max-w-3xl text-center"
+                whileHover={{ y: -6 }}
+                className="rounded-xl border border-tertiary/30 bg-tertiary/10 p-6 shadow-[0_22px_70px_rgba(0,0,0,0.26)] md:p-7"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-tertiary">
-                  Platform Overview
+                <div className="font-display text-5xl leading-none text-tertiary md:text-6xl">
+                  74%
+                </div>
+
+                <h3 className="mt-5 text-xl font-semibold text-on-surface">
+                  Human Element
+                </h3>
+
+                <p className="mt-4 text-sm leading-6 text-on-surface-variant">
+                  Of breaches involve human actions such as phishing,
+                  credential compromise, social engineering, or misuse.
                 </p>
+              </motion.article>
 
-                <h2 className="mt-4 font-display text-4xl leading-tight text-on-surface md:text-5xl">
-                  One Platform. Two Perspectives.
-                </h2>
+              <motion.article
+                variants={itemVariants}
+                whileHover={{ y: -6 }}
+                className="rounded-xl border border-outline-variant/30 bg-[#0f1413] p-6 shadow-[0_22px_70px_rgba(0,0,0,0.24)] md:p-7"
+              >
+                <div className="font-display text-5xl leading-none text-primary md:text-6xl">
+                  95%
+                </div>
 
-                <p className="mt-5 text-base leading-8 text-on-surface-variant">
-                  Whether you're protecting your personal digital life or
-                  managing risk across an enterprise, Human Vulnerability Index
-                  (HVI) provides visibility into the human factors attackers
-                  exploit.
+                <h3 className="mt-5 text-xl font-semibold text-on-surface">
+                  Human Decisions
+                </h3>
+
+                <p className="mt-4 text-sm leading-6 text-on-surface-variant">
+                  Of cybersecurity failures can be traced back to human
+                  decisions, errors, fatigue, or process breakdowns.
                 </p>
-              </motion.div>
+              </motion.article>
 
-              <div className="mt-12 grid gap-6 lg:grid-cols-2">
-                {/* Personal HVI */}
-                <motion.article
-                  variants={itemVariants}
-                  whileHover={{ y: -6 }}
-                  className="rounded-2xl border border-tertiary/25 bg-tertiary/10 p-8"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-3xl text-tertiary">
-                      shield_person
-                    </span>
+              <motion.article
+                variants={itemVariants}
+                whileHover={{ y: -6 }}
+                className="rounded-xl border border-outline-variant/30 bg-[#0f1413] p-6 shadow-[0_22px_70px_rgba(0,0,0,0.24)] md:p-7"
+              >
+                <div className="font-display text-4xl leading-none text-tertiary md:text-[2.75rem]">
+                  Human Risk
+                </div>
 
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-tertiary">
-                        Personal
-                      </p>
+                <h3 className="mt-5 text-xl font-semibold text-on-surface">
+                  Least Measured
+                </h3>
 
-                      <h3 className="mt-1 text-3xl font-semibold text-on-surface">
-                        Human Vulnerability Index (HVI)
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="mt-6 text-on-surface-variant">
-                    Measure susceptibility to phishing, identity theft,
-                    manipulation, and social engineering through a personalized
-                    assessment.
-                  </p>
-
-                  <div className="mt-8 grid gap-3">
-                    {[
-                      "Password Hygiene",
-                      "Social Exposure",
-                      "Phishing Recognition",
-                      "Fear & Urgency Resistance",
-                    ].map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-lg border border-white/10 bg-background/30 px-4 py-3"
-                      >
-                        <span className="text-sm text-on-surface">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    href="/products#b2c"
-                    className="mt-8 inline-flex rounded-lg border border-tertiary/35 px-5 py-3 text-sm font-bold text-tertiary transition-colors hover:bg-tertiary/10"
-                  >
-                    More
-                  </Link>
-                </motion.article>
-
-                {/* Enterprise */}
-                <motion.article
-                  variants={itemVariants}
-                  whileHover={{ y: -6 }}
-                  className="rounded-2xl border border-primary/25 bg-primary-container/10 p-8"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-3xl text-primary">
-                      business_center
-                    </span>
-
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                        Enterprise
-                      </p>
-
-                      <h3 className="mt-1 text-3xl font-semibold text-on-surface">
-                        Human Risk Operating System (HROS)
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="mt-6 text-on-surface-variant">
-                    Continuously measure and reduce organizational human risk
-                    using behavioral intelligence and passive telemetry.
-                  </p>
-
-                  <div className="mt-8 grid gap-3">
-                    {[
-                      "Inherent Impact",
-                      "Behavioral Susceptibility",
-                      "Context & Mindset",
-                      "Continuous Assurance",
-                    ].map((item) => (
-                      <div
-                        key={item}
-                        className="rounded-lg border border-white/10 bg-background/30 px-4 py-3"
-                      >
-                        <span className="text-sm text-on-surface">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Link
-                    href="/products#enterprise"
-                    className="mt-8 inline-flex rounded-lg border border-primary/35 px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/10"
-                  >
-                    More
-                  </Link>
-                </motion.article>
-              </div>
-            </motion.div>
-          </div>
+                <p className="mt-4 text-sm leading-6 text-on-surface-variant">
+                  Despite being central to modern attacks, human risk remains
+                  one of the least measured components of cybersecurity
+                  programs.
+                </p>
+              </motion.article>
+            </div>
+          </motion.div>
         </section>
 
         <section
-          id="choose-path"
-          className="border-y border-outline-variant/20 bg-surface-container-low/55 px-6 py-14 md:px-8 md:py-16"
+          id="platform-detail"
+          className="border-y border-outline-variant/20 bg-[#070908] px-8 py-16 md:px-12 md:py-20 lg:px-16 xl:px-20"
         >
+          <div className="mx-auto w-full max-w-6xl">
+            <motion.div
+              variants={itemVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: false, amount: 0.25 }}
+              className="mx-auto max-w-4xl text-center"
+            >
+              <h2 className="font-display text-4xl leading-tight text-white md:text-5xl">
+                Two Focused Platforms.<br/> One Intelligent Foundation.
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-secondary">
+                Pick the risk you need to measure, or run both on a shared
+                platform foundation.
+              </p>
+            </motion.div>
+
+            <div className="mt-12 grid gap-6 text-left lg:grid-cols-2">
+              <motion.article
+                variants={itemVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.25 }}
+                className="overflow-hidden rounded-2xl border border-tertiary/35 bg-[#121614] shadow-[0_24px_70px_rgba(0,0,0,0.34)]"
+              >
+                <div className="h-1 bg-tertiary" />
+                <div className="flex min-h-[500px] flex-col p-6 md:p-7">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-tertiary">
+                      CyberPosture HVI
+                    </p>
+                    <span className="rounded-full border border-tertiary/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-tertiary">
+                      300-850
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-3xl leading-tight text-white md:text-4xl">
+                    Human Vulnerability Index
+                  </h3>
+
+                  <p className="mt-3 text-base font-semibold text-tertiary">
+                    Measure the human side of cyber risk.
+                  </p>
+
+                  <p className="mt-5 max-w-md text-sm leading-7 text-secondary md:text-base">
+                    HVI gives people and organizations a simple, measurable
+                    score for behavior-driven cyber risk. It helps individuals
+                    understand personal cyber vulnerability and helps
+                    organizations measure workforce human-risk patterns over
+                    time.
+                  </p>
+
+                  <div className="mt-7 rounded-2xl border border-white/10 bg-black/25 p-4">
+                    <div className="flex items-end justify-between gap-4">
+                      <div>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-secondary">
+                          Example index
+                        </p>
+                        <p className="mt-2 font-display text-6xl leading-none text-white">
+                          642
+                        </p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-semibold text-tertiary">
+                          Moderate exposure
+                        </p>
+                        <p className="mt-2 max-w-[180px] text-xs leading-5 text-secondary">
+                          Behavioral signals translated into a repeatable cyber
+                          risk score.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
+                      <div className="h-full w-[63%] rounded-full bg-tertiary" />
+                    </div>
+                    <div className="mt-2 flex justify-between font-mono text-[10px] text-secondary">
+                      <span>300</span>
+                      <span>850</span>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Link
+                      href="/products#b2c"
+                      className="btn-gold inline-flex items-center justify-center rounded-xl px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em]"
+                    >
+                      Explore HVI
+                    </Link>
+                    <Link
+                      href="/products#simulation"
+                      className="inline-flex items-center justify-center rounded-xl border border-white/20 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white/5"
+                    >
+                      Take HVI Assessment
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
+
+              <motion.article
+                variants={itemVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, amount: 0.25 }}
+                className="overflow-hidden rounded-2xl border border-primary/30 bg-[#0b0d0c]/85 shadow-[0_24px_70px_rgba(0,0,0,0.26)]"
+              >
+                <div className="h-1 bg-primary" />
+                <div className="flex min-h-[500px] flex-col p-6 md:p-7">
+                  <div className="border-b border-white/10 pb-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-primary">
+                      CyberPosture AI
+                    </p>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-3xl leading-tight text-white md:text-4xl">
+                    AI Risk & Governance Platform
+                  </h3>
+
+                  <p className="mt-3 text-base font-semibold text-primary">
+                    Bring enterprise AI usage under control.
+                  </p>
+
+                  <p className="mt-5 max-w-md text-sm leading-7 text-secondary md:text-base">
+                    Early-access software for discovering, assessing, and
+                    governing enterprise AI usage risk across teams, tools,
+                    workflows, and compliance requirements.
+                  </p>
+
+                  <div className="mt-7 grid gap-3">
+                    {[
+                      "Shadow AI discovery",
+                      "Usage risk assessment",
+                      "Governance evidence",
+                    ].map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3"
+                      >
+                        <span className="text-sm font-medium text-white">
+                          {item}
+                        </span>
+                        <span className="material-symbols-outlined text-base text-primary">
+                          check_circle
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Link
+                      href="/ai-governance"
+                      className="inline-flex items-center justify-center rounded-xl border border-primary/35 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-primary transition-colors hover:bg-primary/10"
+                    >
+                      Explore Platform
+                    </Link>
+                    <Link
+                      href="/ai-governance"
+                      className="inline-flex items-center justify-center rounded-xl border border-white/20 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white/5"
+                    >
+                      Join Early Access
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-outline-variant/20 bg-surface-container-low/45 px-8 py-16 md:px-12 md:py-20 lg:px-16 xl:px-20">
           <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
-            className="mx-auto max-w-7xl"
+            className="mx-auto max-w-6xl"
           >
-            <motion.div
-              variants={itemVariants}
-              className="mx-auto max-w-3xl text-center"
-            >
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-tertiary">
-                Choose Your Path
-              </p>
-
-              <h2 className="mt-4 font-display text-4xl leading-tight text-on-surface md:text-5xl">
-                Protect Yourself Or Secure Your Organization
+            <motion.div variants={itemVariants} className="max-w-4xl">
+              <h2 className="font-display text-3xl leading-tight text-on-surface md:text-5xl">
+                Not every cyber risk starts with a system vulnerability.
               </h2>
 
-              <p className="mt-5 text-base leading-8 text-on-surface-variant">
-                Human Vulnerability Index serves both individuals and
-                enterprises. Select the path that best matches your security
-                needs.
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base">
+                Many of today's risks begin with a decision, a workflow, an
+                identity permission, an unmanaged tool, or an AI action that no
+                one has reviewed.
+              </p>
+
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base">
+                CyberPosture helps make these risks visible, measurable, and
+                manageable.
               </p>
             </motion.div>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-2">
-              {portalCards.map((card) => (
+            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+              {[
+                {
+                  title: "Human Risk Is Measurable",
+                  copy: "HVI turns behavior-driven cyber exposure into a score people can understand and organizations can act on.",
+                  icon: "psychology",
+                  tone: "tertiary",
+                },
+                {
+                  title: "AI Usage Needs Governance",
+                  copy: "CyberPosture helps organizations understand where AI is being used, where exposure exists, and what evidence supports responsible oversight.",
+                  icon: "hub",
+                  tone: "primary",
+                },
+                {
+                  title: "Evidence Matters",
+                  copy: "Security, risk, and compliance teams need clear records of what was assessed, approved, remediated, or left open.",
+                  icon: "verified",
+                  tone: "tertiary",
+                },
+              ].map((card) => (
                 <motion.article
-                  key={card.audience}
+                  key={card.title}
                   variants={itemVariants}
                   whileHover={{ y: -6 }}
-                  className="rounded-xl border border-outline-variant/25 bg-background/45 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)] md:p-8"
+                  className="rounded-xl border border-outline-variant/25 bg-background/45 p-6 shadow-[0_18px_60px_rgba(0,0,0,0.22)] md:p-7"
                 >
-                  <div className="flex items-start justify-between gap-5">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                        {card.audience}
-                      </p>
-                      <h3 className="mt-4 font-display text-3xl leading-tight text-on-surface md:text-4xl">
-                        {card.title}
-                      </h3>
-                    </div>
-                    <span className="material-symbols-outlined rounded-lg border border-outline-variant/30 bg-surface-container-low p-3 text-3xl text-tertiary">
-                      {card.icon}
-                    </span>
-                  </div>
-                  <p className="mt-5 max-w-xl text-sm leading-7 text-on-surface-variant md:text-base">
+                  <span
+                    className={`material-symbols-outlined text-2xl ${
+                      card.tone === "tertiary"
+                        ? "text-tertiary"
+                        : "text-primary"
+                    }`}
+                  >
+                    {card.icon}
+                  </span>
+
+                  <h3 className="mt-4 font-display text-2xl leading-tight text-on-surface">
+                    {card.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-on-surface-variant">
                     {card.copy}
                   </p>
-                  <Link
-                    href={card.href}
-                    className="mt-7 inline-flex rounded-lg border border-tertiary/35 px-5 py-3 text-sm font-bold text-tertiary transition-colors hover:bg-tertiary/10"
-                  >
-                    {card.cta}
-                  </Link>
                 </motion.article>
               ))}
             </div>
           </motion.div>
         </section>
 
-        {/* HomeCTASection */}
-        <section className="relative overflow-hidden px-6 py-20 md:px-8 md:py-24">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(231,193,133,0.18),transparent_30%)]" />
-
-          <div className="relative mx-auto max-w-5xl">
+        <section className="border-y border-outline-variant/20 bg-[#070908] px-8 py-16 md:px-12 md:py-20 lg:px-16 xl:px-20">
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            className="mx-auto max-w-6xl"
+          >
             <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
-              className="rounded-3xl border border-tertiary/25 bg-surface-container-low/60 p-10 text-center backdrop-blur-xl md:p-14"
+              variants={itemVariants}
+              className="mx-auto max-w-3xl text-center"
             >
-              <motion.p
-                variants={itemVariants}
-                className="text-xs font-bold uppercase tracking-[0.16em] text-tertiary"
-              >
-                Start Your Journey
-              </motion.p>
+              <h2 className="font-display text-3xl leading-tight text-on-surface md:text-5xl">
+                A shared foundation for human-risk and AI-risk intelligence.
+              </h2>
 
-              <motion.h2
-                variants={itemVariants}
-                className="mt-4 font-display text-4xl leading-tight text-on-surface md:text-6xl"
-              >
-                Ready to See Your Human Risk Profile?
-              </motion.h2>
-
-              <motion.p
-                variants={itemVariants}
-                className="mx-auto mt-6 max-w-3xl text-base leading-8 text-on-surface-variant md:text-lg"
-              >
-                Explore how attackers exploit human behavior, measure personal
-                vulnerability, and discover how Human Vulnerability Index helps
-                individuals and organizations reduce exposure before risk
-                becomes reality.
-              </motion.p>
-
-              <motion.div
-                variants={itemVariants}
-                className="mt-10 flex flex-col items-center"
-              >
-                <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                  <Link
-                    href="/products#simulation"
-                    className="btn-gold inline-flex items-center justify-center gap-3 rounded-2xl px-8 py-4 text-[12px] font-bold uppercase tracking-[0.08em]"
-                  >
-                    Assess
-                    <span className="material-symbols-outlined text-lg">
-                      arrow_forward
-                    </span>
-                  </Link>
-
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center justify-center rounded-2xl border border-white/20 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.08em] text-on-surface transition-colors hover:bg-white/5"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
-              </motion.div>
+              <p className="mx-auto mt-5 max-w-3xl text-sm leading-7 text-on-surface-variant md:text-base">
+                CyberPosture uses a shared platform foundation across HVI and
+                AI Risk & Governance. The platform combines structured risk
+                models, secure signal ingestion, retrieval-based knowledge
+                systems, large language models, controlled agentic workflows,
+                governance review, and evidence reporting.
+              </p>
             </motion.div>
-          </div>
+
+            <motion.div
+              variants={itemVariants}
+              className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-outline-variant/25 bg-background/45 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.26)] md:p-5"
+            >
+              <div className="grid gap-3 md:grid-cols-2">
+                {[
+                  ["HVI", "Human-risk intelligence"],
+                  ["AI Risk & Governance", "Enterprise AI oversight"],
+                ].map(([title, copy]) => (
+                  <div
+                    key={title}
+                    className="rounded-xl border border-white/10 bg-white/[0.035] p-4"
+                  >
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-on-surface-variant">
+                      Product platform
+                    </p>
+                    <h3 className="mt-2 font-display text-xl leading-tight text-white md:text-2xl">
+                      {title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-5 text-secondary md:text-sm">
+                      {copy}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mx-auto my-4 h-6 w-px bg-outline-variant/40" />
+
+              <div className="rounded-xl border border-tertiary/30 bg-tertiary/10 p-4 md:p-5">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-tertiary">
+                  Shared foundation
+                </p>
+                <div className="mt-3 grid gap-2 md:grid-cols-3">
+                  {[
+                    "Structured risk models",
+                    "Secure signal ingestion",
+                    "Retrieval knowledge systems",
+                    "Large language models",
+                    "Controlled agentic workflows",
+                    "Evidence reporting",
+                  ].map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-xs font-medium leading-5 text-on-surface"
+                    >
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-primary/30 bg-primary-container/10 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold text-primary md:text-sm">
+                  <span className="material-symbols-outlined text-base">
+                    lock
+                  </span>
+                  <span>Security</span>
+                  <span className="text-on-surface-variant/40">/</span>
+                  <span>Privacy</span>
+                  <span className="text-on-surface-variant/40">/</span>
+                  <span>Governance</span>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        </section>
+
+        <section className="relative overflow-hidden border-y border-outline-variant/20 bg-[#080a09] px-8 py-16 md:px-12 md:py-20 lg:px-16 xl:px-20">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(231,193,133,0.16),transparent_30%),radial-gradient(circle_at_50%_74%,rgba(177,204,197,0.12),transparent_34%),linear-gradient(180deg,rgba(8,10,9,0.98),rgba(17,20,19,0.92))]" />
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.25 }}
+            className="relative mx-auto max-w-6xl"
+          >
+            <motion.div variants={itemVariants} className="mx-auto max-w-3xl text-center">
+              <h2 className="font-display text-3xl leading-tight text-on-surface md:text-5xl">
+                Start with the risk you need to measure.
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-on-surface-variant md:text-base">
+                Four common starting points.
+              </p>
+            </motion.div>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+              {[
+                {
+                  copy: "I want to understand my personal cyber vulnerability.",
+                  cta: "Take HVI Assessment",
+                  href: "/products#simulation",
+                  icon: "fingerprint",
+                  command: "hvi.personal.scan",
+                  tone: "tertiary",
+                },
+                {
+                  copy: "I want to measure workforce human risk.",
+                  cta: "Request HVI Demo",
+                  href: "/contact",
+                  icon: "groups",
+                  command: "hvi.workforce.measure",
+                  tone: "tertiary",
+                },
+                {
+                  copy: "I want to govern enterprise AI usage.",
+                  cta: "Join AI Early Access",
+                  href: "/ai-governance",
+                  icon: "hub",
+                  command: "ai.governance.review",
+                  tone: "primary",
+                },
+                {
+                  copy: "I want to discuss CyberPosture for my organization.",
+                  cta: "Contact Us",
+                  href: "/contact",
+                  icon: "corporate_fare",
+                  command: "org.risk.briefing",
+                  tone: "primary",
+                },
+              ].map((card) => (
+                <motion.article
+                  key={card.cta}
+                  variants={itemVariants}
+                  whileHover={{ y: -6 }}
+                  className={`group relative flex min-h-[190px] flex-col justify-between overflow-hidden rounded-xl border bg-[#080d0f]/85 p-5 shadow-[0_20px_70px_rgba(0,0,0,0.32)] transition-colors ${
+                    card.tone === "tertiary"
+                      ? "border-tertiary/30 hover:border-tertiary/55"
+                      : "border-primary/30 hover:border-primary/55"
+                  }`}
+                >
+                  <div
+                    className={`absolute inset-x-0 top-0 h-1 ${
+                      card.tone === "tertiary" ? "bg-tertiary" : "bg-primary"
+                    }`}
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:28px_28px] opacity-0 transition-opacity group-hover:opacity-100" />
+
+                  <div className="relative">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`material-symbols-outlined text-2xl ${
+                          card.tone === "tertiary"
+                            ? "text-tertiary"
+                            : "text-primary"
+                        }`}
+                      >
+                        {card.icon}
+                      </span>
+                      <span className="font-mono text-[10px] text-on-surface-variant/55">
+                        {card.command}
+                      </span>
+                    </div>
+
+                    <p className="mt-5 text-sm font-semibold leading-6 text-on-surface">
+                      {card.copy}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={card.href}
+                    className={`relative mt-7 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.12em] transition-colors ${
+                      card.tone === "tertiary"
+                        ? "text-tertiary hover:text-primary"
+                        : "text-primary hover:text-tertiary"
+                    }`}
+                  >
+                    {card.cta}
+                    <span aria-hidden="true">-&gt;</span>
+                  </Link>
+                </motion.article>
+              ))}
+            </div>
+          </motion.div>
         </section>
       </main>
 

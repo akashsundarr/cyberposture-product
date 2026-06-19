@@ -60,10 +60,16 @@ export default function B2CHVISection() {
             Measure Your Human Attack Surface
           </h2>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/70">
-            The Human Vulnerability Index measures susceptibility to phishing,
-            identity theft, manipulation, and social engineering through a
-            personalized assessment of everyday digital behaviors.
+          <p className="mt-6 max-w-3xl text-xl font-semibold leading-8 text-tertiary">
+            HVI gives people and organizations a simple, measurable score for
+            behavior-driven cyber risk.
+          </p>
+
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-white/70">
+            CyberPosture HVI is a privacy-first human-risk intelligence
+            platform that uses a 300-850 score to help people and organizations
+            understand human cyber vulnerability, identify the behaviors and
+            controls that matter most, and track improvement over time.
           </p>
         </motion.div>
 
